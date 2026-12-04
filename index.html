@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>To-Do List</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="app-header">
+        <h1 id="app-title">To-Do List</h1>
+        <p class="app-subtitle">Organiza tus tareas diarias</p>
+    </header>
+    <main>
+        <section class="todo-container" aria-labelledby="app-title">
+
+            <article class="task-form">
+                <label for="taskInput" class="sr-only">Nueva tarea</label>
+                <input
+                    type="text"
+                    id="taskInput"
+                    placeholder="Add a new task"
+                >
+                <button class="add-btn" onclick="addTask()">
+                    Add Task
+                </button>
+            </article>
+
+            <article class="task-status">
+                <h3 id="pendingCounter">
+                    Pending tasks: 0
+                </h3>
+            </article>
+
+            <section class="task-list-section" aria-label="Lista de tareas">
+                <ul class="todo-list" id="todoList"></ul>
+            </section>
+
+        </section>
+    </main>
+    <footer class="app-footer">
+        <p>Proyecto To-Do List &middot; Diseño Web II</p>
+    </footer>
+
+    <script src="script.js"></script>
+
+</body>
+</html>

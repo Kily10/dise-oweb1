@@ -1,0 +1,58 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Moda Urbana - Página principal</title>
+    <link rel="stylesheet" type="text/css" href="./css/index.css" />
+  </head>
+  <body>
+    <header class="encabezado">
+      <h1>Moda Urbana</h1>
+      <p class="subtitulo">Tu estilo, en cada temporada</p>
+      <button id="btn-tema" type="button" aria-pressed="false">Modo oscuro</button>
+    </header>
+
+    <main>
+      <section id="inicio" class="seccion seccion-hero" aria-label="Inicio">
+        <div class="etiqueta-seccion">
+          <span class="numero">01</span>
+          <h2>Inicio</h2>
+          <p>Descubre la nueva colección</p>
+        </div>
+      </section>
+
+      <section id="novedades" class="seccion seccion-novedades" aria-label="Novedades">
+        <div class="etiqueta-seccion">
+          <span class="numero">02</span>
+          <h2>Novedades</h2>
+          <p>Las prendas que marcan tendencia</p>
+        </div>
+      </section>
+
+      <section id="contacto" class="seccion seccion-contacto" aria-label="Contacto">
+        <div class="etiqueta-seccion">
+          <span class="numero">03</span>
+          <h2>Contacto</h2>
+          <p>Estamos aquí para ayudarte</p>
+        </div>
+      </section>
+    </main>
+
+    <nav id="lift" aria-label="Navegación rápida">
+      <a class="default-color active-color" data-destino="#inicio" href="#inicio">Inicio</a>
+      <span class="line" aria-hidden="true"></span>
+      <a class="default-color" data-destino="#novedades" href="#novedades">Novedades</a>
+      <span class="line" aria-hidden="true"></span>
+      <a class="default-color" data-destino="#contacto" href="#contacto">Contacto</a>
+      <button id="btn-arriba" type="button" title="Volver arriba" aria-label="Volver arriba">▲</button>
+    </nav>
+
+    <footer class="pie">
+      <p>&copy; 2026 Moda Urbana. Todos los derechos reservados.</p>
+    </footer>
+
+    <script type="text/javascript" src="./js/jquery-3.6.0.min.js"></script>
+    <script type="text/javascript" src="./js/index.js"></script>
+  </body>
+</html>

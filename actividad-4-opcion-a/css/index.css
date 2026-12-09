@@ -1,0 +1,233 @@
+﻿* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+html {
+  scroll-behavior: smooth;
+}
+body {
+  background-color: #f4f4f4;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  color: #333;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+a {
+  cursor: pointer;
+}
+
+/* Encabezado */
+.encabezado {
+  width: 1000px;
+  margin: 0 auto;
+  padding: 28px 24px;
+  background: linear-gradient(135deg, #1a1a2e, #2e7eee);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  border-radius: 0 0 10px 10px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+.encabezado h1 {
+  font-size: 2rem;
+  letter-spacing: 1px;
+}
+.encabezado .subtitulo {
+  flex: 1;
+  font-size: 1rem;
+  opacity: 0.9;
+}
+#btn-tema {
+  background: #fff;
+  color: #1a1a2e;
+  border: none;
+  padding: 10px 18px;
+  border-radius: 20px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.2s ease, background-color 0.3s ease;
+}
+#btn-tema:hover {
+  transform: scale(1.05);
+}
+
+/* Secciones principales (conservan la imagen original como fondo) */
+.seccion {
+  width: 1000px;
+  height: 960px;
+  margin: 0 auto;
+  background: url(../images/bg.png) no-repeat;
+  background-size: cover;
+  position: relative;
+}
+.seccion-hero {
+  background-position: 0 0;
+}
+.seccion-novedades {
+  background-position: 0 -961px;
+}
+.seccion-contacto {
+  height: 1020px;
+  background-position: 0 -1921px;
+}
+
+/* Etiqueta superpuesta sobre cada sección */
+.etiqueta-seccion {
+  position: absolute;
+  top: 40px;
+  left: 40px;
+  background: rgba(255, 255, 255, 0.88);
+  padding: 20px 28px;
+  border-left: 6px solid #2e7eee;
+  border-radius: 4px;
+  max-width: 340px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+.etiqueta-seccion .numero {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #2e7eee;
+  letter-spacing: 2px;
+}
+.etiqueta-seccion h2 {
+  font-size: 1.8rem;
+  margin: 4px 0 6px;
+  color: #1a1a2e;
+}
+.etiqueta-seccion p {
+  font-size: 0.95rem;
+  color: #555;
+}
+
+/* Navegación lateral (lift) */
+#lift {
+  width: 90px;
+  background-color: #ffffff;
+  position: fixed;
+  right: 20px;
+  top: 50%;
+  transform: translateY(-50%);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-evenly;
+  border-radius: 10px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.18);
+  overflow: hidden;
+  z-index: 100;
+}
+#lift a {
+  width: 100%;
+  min-height: 70px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  font-size: 0.9rem;
+  font-weight: 600;
+  padding: 8px;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+#lift a:hover {
+  background-color: #eef5ff;
+}
+.line {
+  display: block;
+  width: 50%;
+  height: 1px;
+  margin: 0 auto;
+  background-color: #dcdcdc;
+}
+.default-color {
+  color: #333;
+}
+.active-color {
+  color: #2e7eee;
+  background-color: #eef5ff;
+}
+
+/* Botón volver arriba (nueva funcionalidad) */
+#btn-arriba {
+  width: 100%;
+  border: none;
+  background: #2e7eee;
+  color: #fff;
+  font-size: 1.1rem;
+  padding: 12px 0;
+  cursor: pointer;
+  transition: background-color 0.25s ease;
+}
+#btn-arriba:hover {
+  background: #1a5bb8;
+}
+#btn-arriba.visible {
+  display: block;
+}
+
+/* Pie de página */
+.pie {
+  width: 1000px;
+  margin: 0 auto;
+  padding: 24px;
+  text-align: center;
+  background: #1a1a2e;
+  color: #ddd;
+  font-size: 0.9rem;
+  border-radius: 10px 10px 0 0;
+}
+
+/* Mejora CSS 2: Modo oscuro (activado por jQuery) */
+body.modo-oscuro {
+  background-color: #121212;
+  color: #e6e6e6;
+}
+body.modo-oscuro .encabezado {
+  background: linear-gradient(135deg, #0d0d1a, #1a3a5c);
+}
+body.modo-oscuro #btn-tema {
+  background: #2e7eee;
+  color: #fff;
+}
+body.modo-oscuro .etiqueta-seccion {
+  background: rgba(30, 30, 30, 0.92);
+  border-left-color: #5aa2ff;
+}
+body.modo-oscuro .etiqueta-seccion h2 {
+  color: #f0f0f0;
+}
+body.modo-oscuro .etiqueta-seccion p {
+  color: #bbb;
+}
+body.modo-oscuro .etiqueta-seccion .numero {
+  color: #5aa2ff;
+}
+body.modo-oscuro #lift {
+  background-color: #1e1e1e;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.5);
+}
+body.modo-oscuro #lift a {
+  color: #ddd;
+}
+body.modo-oscuro #lift a:hover,
+body.modo-oscuro #lift a.active-color {
+  background-color: #2a2a2a;
+  color: #5aa2ff;
+}
+body.modo-oscuro .line {
+  background-color: #444;
+}
+body.modo-oscuro .pie {
+  background: #0d0d1a;
+}
+
+/* Responsivo básico */
+@media (max-width: 1040px) {
+  .encabezado, .seccion, .pie {
+    width: 100%;
+  }
+  #lift {
+    right: 8px;
+    width: 76px;
+  }
+}

@@ -84,9 +84,6 @@ a {
   width: 100%;
   height: auto;
   display: block;
-  max-height: 560px;
-  object-fit: cover;
-  object-position: top;
 }
 .contenido-seccion {
   padding: 32px 36px;

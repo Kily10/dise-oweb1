@@ -1,8 +1,10 @@
 ﻿$(function () {
   var $enlaces = $("#lift a[data-destino]");
-  var $secciones = $("section.seccion");
+  var $secciones = $("main section.seccion");
   var $btnArriba = $("#btn-arriba");
   var $btnTema = $("#btn-tema");
+  var $btnOferta = $("#btn-oferta");
+  var $mensajeOferta = $("#mensaje-oferta");
 
   function actualizarEnlaceActivo() {
     var scrollActual = $(window).scrollTop();
@@ -31,7 +33,7 @@
     var $objetivo = $(destino);
     if ($objetivo.length) {
       $("html, body").stop().animate(
-        { scrollTop: $objetivo.offset().top },
+        { scrollTop: $objetivo.offset().top - 20 },
         500
       );
     }
@@ -46,6 +48,15 @@
     var oscuroActivo = $("body").hasClass("modo-oscuro");
     $(this).text(oscuroActivo ? "Modo claro" : "Modo oscuro");
     $(this).attr("aria-pressed", oscuroActivo ? "true" : "false");
+  });
+
+  $btnOferta.on("click", function () {
+    $mensajeOferta
+      .stop(true, true)
+      .text("¡Solicitud registrada! Un asesor se pondrá en contacto contigo para ayudarte a conseguir un puesto bien remunerado. (Oferta 50 % de descuento, vigente 3.10-3.20)")
+      .fadeIn(250);
+    $(this).text("Solicitud registrada");
+    $(this).prop("disabled", true).css("opacity", "0.75");
   });
 
   $btnArriba.hide();

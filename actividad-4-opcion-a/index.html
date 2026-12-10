@@ -3,38 +3,72 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Moda Urbana - Página principal</title>
+    <title>Regreso a Clases - Membresía Premium</title>
     <link rel="stylesheet" type="text/css" href="./css/index.css" />
   </head>
   <body>
     <header class="encabezado">
-      <h1>Moda Urbana</h1>
-      <p class="subtitulo">Tu estilo, en cada temporada</p>
+      <div class="encabezado-texto">
+        <p class="etiqueta">Vigencia de la promoción: 10 de marzo - 20 de marzo (3.10-3.20)</p>
+        <h1>Despierta tu poder de aprendizaje en el regreso a clases</h1>
+        <p class="subtitulo">Gran actualización de beneficios de membresía, compra con 50 % de descuento especial por regreso a clases</p>
+      </div>
       <button id="btn-tema" type="button" aria-pressed="false">Modo oscuro</button>
     </header>
 
     <main>
       <section id="inicio" class="seccion seccion-hero" aria-label="Inicio">
-        <div class="etiqueta-seccion">
+        <figure class="banner">
+          <img src="./images/bg.jpeg" alt="Banner promocional de la campaña de regreso a clases y membresía Premium" class="banner-img" />
+        </figure>
+        <div class="contenido-seccion">
           <span class="numero">01</span>
           <h2>Inicio</h2>
-          <p>Descubre la nueva colección</p>
+          <p>Despierta tu poder de aprendizaje en el regreso a clases. Aprovecha la oferta especial por tiempo limitado: 50 % de descuento.</p>
+          <a class="boton-accion" href="#beneficios">Ver beneficios</a>
         </div>
       </section>
 
-      <section id="novedades" class="seccion seccion-novedades" aria-label="Novedades">
-        <div class="etiqueta-seccion">
+      <section id="beneficios" class="seccion" aria-label="Beneficios Premium">
+        <div class="contenido-seccion">
           <span class="numero">02</span>
-          <h2>Novedades</h2>
-          <p>Las prendas que marcan tendencia</p>
+          <h2>Nueva actualización de la Membresía Premium</h2>
+          <p class="intro">Excelentes cursos de calidad para impulsar tu preparación en competencias; asesoría laboral directa hacia empresas de renombre.</p>
+          <ul class="lista-beneficios">
+            <li><strong>Entrenamiento especial para competencias:</strong> Explicación detallada de exámenes reales y práctica simulada.</li>
+            <li><strong>Más de 20 cursos de libros superventas:</strong> Libros de referencia autorizados, valorados en miles de yuanes.</li>
+            <li><strong>Más de 200 proyectos de nivel empresarial:</strong> Enfocados en el negocio real para impulsar tu ascenso profesional.</li>
+            <li><strong>Plan de formación de ingenieros:</strong> Ideal para principiantes en el ámbito laboral; indispensable para ascender.</li>
+            <li><strong>Pasantías intensivas (Hardcore):</strong> Al alcanzar el nivel "Cien Pisos" (Bailou), disfruta de 1 recomendación de pasantía. <span class="etiqueta-tiempo">Tiempo limitado</span></li>
+            <li><strong>Asesoría laboral:</strong> Orientación precisa para lograr un empleo de calidad.</li>
+            <li><strong>Más de 170 cursos básicos de lenguajes de programación:</strong> Lenguaje C, Java, Python, entre otros.</li>
+            <li><strong>Guardar entorno de desarrollo:</strong> Aprende en cualquier momento y lugar, listo para usar al instante.</li>
+          </ul>
+          <p class="nota-oferta">Oferta especial por tiempo limitado de regreso a clases: 50 % de descuento.</p>
         </div>
       </section>
 
-      <section id="contacto" class="seccion seccion-contacto" aria-label="Contacto">
-        <div class="etiqueta-seccion">
+      <section id="asesoria" class="seccion" aria-label="Asesoría laboral">
+        <div class="contenido-seccion">
           <span class="numero">03</span>
-          <h2>Contacto</h2>
-          <p>Estamos aquí para ayudarte</p>
+          <h2>Asesoría laboral personalizada 360 grados</h2>
+          <p class="intro">Optimización de currículum + Entrevista simulada + Recomendación de puestos = Empleo bien remunerado.</p>
+          <div class="tarjetas">
+            <article class="tarjeta">
+              <h3>Optimización de currículum</h3>
+              <p>Incluye, entre otros, perfiles de Python, Java y C/C++.</p>
+            </article>
+            <article class="tarjeta">
+              <h3>Entrevista simulada</h3>
+              <p>15 sesiones de explicación clave, 10 videos informativos y 1 simulación real.</p>
+            </article>
+            <article class="tarjeta">
+              <h3>Recomendación de puestos</h3>
+              <p>Al alcanzar el nivel "Cien Pisos" (Bailou), obtienes 1 recomendación de puesto laboral.</p>
+            </article>
+          </div>
+          <button id="btn-oferta" class="boton-accion boton-principal" type="button">Consigue puestos bien remunerados con un solo clic</button>
+          <p id="mensaje-oferta" class="mensaje-oferta" aria-live="polite"></p>
         </div>
       </section>
     </main>
@@ -42,14 +76,15 @@
     <nav id="lift" aria-label="Navegación rápida">
       <a class="default-color active-color" data-destino="#inicio" href="#inicio">Inicio</a>
       <span class="line" aria-hidden="true"></span>
-      <a class="default-color" data-destino="#novedades" href="#novedades">Novedades</a>
+      <a class="default-color" data-destino="#beneficios" href="#beneficios">Beneficios</a>
       <span class="line" aria-hidden="true"></span>
-      <a class="default-color" data-destino="#contacto" href="#contacto">Contacto</a>
+      <a class="default-color" data-destino="#asesoria" href="#asesoria">Asesoría</a>
       <button id="btn-arriba" type="button" title="Volver arriba" aria-label="Volver arriba">▲</button>
     </nav>
 
     <footer class="pie">
-      <p>&copy; 2026 Moda Urbana. Todos los derechos reservados.</p>
+      <p>Campaña de Regreso a Clases y Membresía Premium (3.10-3.20)</p>
+      <p>&copy; 2026 Todos los derechos reservados.</p>
     </footer>
 
     <script type="text/javascript" src="./js/jquery-3.6.0.min.js"></script>

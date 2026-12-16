@@ -240,7 +240,7 @@ onMounted(() => { cargarTienda(); cargarOpciones(); cargarStats() })
     <footer class="pie">
       <div class="contenedor pie-interna">
         <span>⚽ <strong>CANCHA 10</strong> — Proyecto final · Vue 3 + Express + Ollama</span>
-        <span class="muted">Precios en CLP · Asistente “Profe” con qwen2.5-coder:1.5b (Ollama local)</span>
+        <a href="https://github.com/Kily10/dise-oweb1" target="_blank" rel="noopener" class="github-link">Puedes ver el proyecto y sus archivos aquí</a>
       </div>
     </footer>
 
@@ -387,6 +387,11 @@ onMounted(() => { cargarTienda(); cargarOpciones(); cargarStats() })
   padding-top: 18px; padding-bottom: 20px; font-size: .88rem;
 }
 .pie .muted { color: #86efac; }
+
+.github-link {
+  color: #fff; text-decoration: underline; font-weight: 700; opacity: .95;
+}
+.github-link:hover { opacity: 1; text-decoration-color: #4ade80; }
 
 /* Toasts */
 .toasts {

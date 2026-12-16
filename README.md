@@ -11,8 +11,8 @@ Comando para descargarlo: `ollama pull qwen2.5-coder:1.5b`
 1. **Instalar Ollama** siguiendo la guía paso a paso incluida en el PDF adjunto (Guía de instalación para Windows/macOS/Linux).  
 2. Ejecutar `ollama serve` en una terminal (debe estar activo).  
 3. Dentro del proyecto, ejecutar `npm install` para instalar dependencias.  
-4. Ejecutar `npm run dev:full` para iniciar simultáneamente la API (Express) y el frontend (Vite).  
-5. Acceder a la aplicación en `http://localhost:8080` (también disponible en `http://localhost:5173`).  
+4. Ejecutar `npm run dev:full` para iniciar simultáneamente la API (Express) y el frontend (Vite) en el puerto 8080.  
+5. Acceder a la aplicación en `http://localhost:8080`.  
 
 ## 4. Descripción de la integración
 El componente **AsistenteIA.vue** se creó para ofrecer un chat interactivo con el asistente “Profe”.  
@@ -29,12 +29,14 @@ El componente **AsistenteIA.vue** se creó para ofrecer un chat interactivo con 
 - Se creó el componente `AsistenteIA.vue` con su propio layout, estilos y lógica de chat.  
 - Se actualizó `src/assets/main.css` para incluir estilos del chat (burbujas, avatar, barra de entrada).  
 - Se añadió el componente `AsistenteIA.vue` y su CSS asociado, manteniendo la coherencia visual con el resto de la aplicación.
+- Se añadió un botón en la cabecera (🌙/☀️) para alternar entre modo claro y oscuro. La preferencia se guarda en `localStorage` (`cancha10:tema`) y se aplica antes de montar Vue en `src/main.js`. El modo claro por defecto mantiene el diseño original.
 
 ## 6. Dificultades encontradas y cómo se resolvieron
 - **Procesos Vite huérfanos**: Al ejecutar `dev:full` aparecieron procesos de Vite en segundo plano que bloqueaban puertos. Se resolvió matando los procesos con `fuser` y reiniciando `dev:full`.  
 - **Importación de CSS no encontrada**: El archivo `main.css` original hacía referencia a `base.css`, que había sido eliminado. Se reescribió `main.css` sin esa referencia y se añadió el CSS necesario para los componentes nuevos.  
 - **Archivos duplicados de sesiones paralelas**: Hubo varios archivos duplicados (AdminPanel.vue, CartDrawer.vue, ChatAssistant.vue, FormProduct.vue, etc.) creados por sesiones simultáneas. Se limpiaron eliminando los archivos innecesarios y manteniendo solo los componentes necesarios.  
 - **Autenticación GitHub**: Para subir el repositorio a GitHub se necesitó un Personal Access Token (PAT). Se generó el token y se configuró `git push` con `https://github.com/...` usando el token como contraseña.
+- **Lentitud al abrir / responder**: Se quitó el plugin de DevTools y el segundo servidor Vite de `dev:full`; el catálogo se carga con una sola petición al iniciar; el estado de Ollama se consulta con caché de 3 s y timeout de 1,5 s; y los fragmentos del chat se agrupan por frame antes de pintarlos. Se conserva el modelo indicado (`qwen2.5-coder:1.5b`), se precalienta al abrir el chat, se mantiene en memoria 30 min con `keep_alive` y se limita el contexto a 4096 tokens para acelerar la respuesta. La interfaz no cambió.
 
 ## 7. Material de apoyo
 - **PDF adjunto:** `Actividad 5 Diseño Web v1.1.pdf` — contiene:
@@ -62,7 +64,7 @@ Contenido:
 cd proyecto_final
 npm install
 ollama serve            # en una terminal
-npm run dev:full       # en otra terminal (API + frontend en :8080 y :5173)
+npm run dev:full       # en otra terminal (API + frontend en :8080)
 # Abrir: http://localhost:8080
 ```
 

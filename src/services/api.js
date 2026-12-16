@@ -42,7 +42,7 @@ export const api = {
 
   // ---- Stats / asistente ----
   stats: () => req('/api/stats'),
-  asistenteEstado: () => req('/api/asistente/estado'),
+  asistenteEstado: (force = false) => req(`/api/asistente/estado${force ? '?force=1' : ''}`),
 }
 
 /**

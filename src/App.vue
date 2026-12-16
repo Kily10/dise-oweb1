@@ -11,6 +11,14 @@ import AdminPedidos from './components/AdminPedidos.vue'
 // ---------- navegación ----------
 const vista = ref('tienda') // 'tienda' | 'admin' | 'pedidos'
 
+const oscuro = ref(document.documentElement.getAttribute('data-theme') === 'oscuro')
+function alternarTema() {
+  oscuro.value = !oscuro.value
+  const tema = oscuro.value ? 'oscuro' : 'claro'
+  document.documentElement.setAttribute('data-theme', tema)
+  localStorage.setItem('cancha10:tema', tema)
+}
+
 // ---------- catálogo ----------
 const productos = ref([])
 const ligas = ref([])
@@ -20,19 +28,25 @@ const cargando = ref(false)
 const stats = ref(null)
 const productoSel = ref(null)
 
+function actualizarOpciones(todos) {
+  ligas.value = [...new Set(todos.map(p => p.liga).filter(Boolean))].sort()
+  tipos.value = [...new Set(todos.map(p => p.tipo).filter(Boolean))].sort()
+}
+
 async function cargarTienda() {
   cargando.value = true
-  try { productos.value = await api.productos(filtros.value) }
+  try {
+    const datos = await api.productos(filtros.value)
+    productos.value = datos
+    if (!hayFiltros.value) actualizarOpciones(datos)
+  }
   catch (e) { toast('No se pudo cargar el catálogo: ' + e.message, 'error') }
   finally { cargando.value = false }
 }
 
 async function cargarOpciones() {
-  try {
-    const todos = await api.productos()
-    ligas.value = [...new Set(todos.map(p => p.liga).filter(Boolean))].sort()
-    tipos.value = [...new Set(todos.map(p => p.tipo).filter(Boolean))].sort()
-  } catch { /* silencioso: los selects quedan vacíos */ }
+  try { actualizarOpciones(await api.productos()) }
+  catch { /* silencioso: los selects quedan vacíos */ }
 }
 
 async function cargarStats() {
@@ -122,7 +136,7 @@ function toast(mensaje, tipo = 'ok') {
 }
 function notificar({ mensaje, tipo }) { toast(mensaje, tipo) }
 
-onMounted(() => { cargarTienda(); cargarOpciones(); cargarStats() })
+onMounted(() => { cargarTienda(); cargarStats() })
 </script>
 
 <template>
@@ -140,6 +154,12 @@ onMounted(() => { cargarTienda(); cargarOpciones(); cargarStats() })
           <button :class="{ activo: vista === 'admin' }" @click="vista = 'admin'">⚙️ Admin</button>
           <button :class="{ activo: vista === 'pedidos' }" @click="vista = 'pedidos'">🧾 Pedidos</button>
         </nav>
+
+        <button
+          class="theme-btn" @click="alternarTema"
+          :title="oscuro ? 'Cambiar a modo claro' : 'Cambiar a modo oscuro'"
+          :aria-label="oscuro ? 'Modo claro' : 'Modo oscuro'"
+        >{{ oscuro ? '☀️' : '🌙' }}</button>
 
         <button class="cart-btn" @click="carritoAbierto = true" title="Abrir carrito">
           🛒 <span class="cart-txt">Carrito</span>
@@ -295,8 +315,14 @@ onMounted(() => { cargarTienda(); cargarOpciones(); cargarStats() })
 }
 .nav button:hover { background: rgba(255,255,255,.08); }
 .nav button.activo { background: #16a34a; color: #fff; }
+.theme-btn {
+  margin-left: auto;
+  background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.25); color: #fff;
+  border-radius: 999px; padding: 8px 12px; font-size: 1rem; font-weight: 800; cursor: pointer; font-family: inherit;
+}
+.theme-btn:hover { background: rgba(255,255,255,.2); }
 .cart-btn {
-  margin-left: auto; position: relative;
+  position: relative;
   background: #16a34a; color: #fff; border: 0; border-radius: 999px;
   padding: 9px 16px; font-weight: 800; cursor: pointer; font-family: inherit;
 }

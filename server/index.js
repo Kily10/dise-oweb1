@@ -153,18 +153,32 @@ app.get('/api/stats', (_req, res) => {
 })
 
 // ---------- OLLAMA: asistente IA ----------
-async function ollamaEstado() {
+let estadoCache = { at: 0, value: null }
+let modeloCaliente = false
+async function ollamaEstado({ force = false } = {}) {
+  const ahora = Date.now()
+  if (!force && estadoCache.value && ahora - estadoCache.at < 3000) return estadoCache.value
+  let value
   try {
-    const r = await fetch(`${OLLAMA_URL}/api/tags`, { signal: AbortSignal.timeout(3000) })
+    const r = await fetch(`${OLLAMA_URL}/api/tags`, { signal: AbortSignal.timeout(1500) })
     if (!r.ok) throw new Error('Ollama respondió con error')
     const data = await r.json()
     const modelos = (data.models || []).map(m => m.name)
-    return { conectado: true, url: OLLAMA_URL, modeloPreferido: OLLAMA_MODEL, modelos, modeloDisponible: modelos.includes(OLLAMA_MODEL) ? OLLAMA_MODEL : (modelos[0] || null) }
+    value = { conectado: true, url: OLLAMA_URL, modeloPreferido: OLLAMA_MODEL, modelos, modeloDisponible: modelos.includes(OLLAMA_MODEL) ? OLLAMA_MODEL : (modelos[0] || null) }
   } catch {
-    return { conectado: false, url: OLLAMA_URL, modeloPreferido: OLLAMA_MODEL, modelos: [], modeloDisponible: null, ayuda: `Inicia Ollama (${OLLAMA_URL}) y descarga un modelo: ollama pull ${OLLAMA_MODEL}` }
+    value = { conectado: false, url: OLLAMA_URL, modeloPreferido: OLLAMA_MODEL, modelos: [], modeloDisponible: null, ayuda: `Inicia Ollama (${OLLAMA_URL}) y descarga un modelo: ollama pull ${OLLAMA_MODEL}` }
   }
+  estadoCache = { at: Date.now(), value }
+  if (value.conectado && !modeloCaliente) {
+    modeloCaliente = true
+    fetch(`${OLLAMA_URL}/api/generate`, {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ model: value.modeloDisponible || OLLAMA_MODEL, prompt: '', stream: false, keep_alive: '30m', options: { num_ctx: 4096 } }),
+    }).catch(() => { modeloCaliente = false })
+  }
+  return value
 }
-app.get('/api/asistente/estado', async (_req, res) => res.json(await ollamaEstado()))
+app.get('/api/asistente/estado', async (req, res) => res.json(await ollamaEstado({ force: req.query.force === '1' })))
 
 function contextoTienda() {
   const { productos } = getDB()
@@ -176,9 +190,7 @@ function contextoTienda() {
 app.post('/api/asistente', async (req, res) => {
   const { mensaje, historial = [], modelo } = req.body || {}
   if (!clampStr(mensaje)) return res.status(400).json({ error: 'Escribe un mensaje para el asistente' })
-  const estado = await ollamaEstado()
-  const model = modelo || estado.modeloDisponible || OLLAMA_MODEL
-  if (!estado.conectado) return res.status(502).json({ error: `Ollama no está disponible en ${OLLAMA_URL}. Ábrelo con "ollama serve" y descarga el modelo: ollama pull ${model}` })
+  const model = modelo || OLLAMA_MODEL
 
   const system = `Eres "Profe", el asistente virtual de una tienda de poleras de fútbol llamada CANCHA 10.
 Responde en español, breve y amable (máx. ~150 palabras salvo que pidan una lista). Ayuda a elegir polera según equipo, jugador, talla, presupuesto u ocasión.
@@ -202,7 +214,7 @@ Reglas:
   try {
     const upstream = await fetch(`${OLLAMA_URL}/api/chat`, {
       method: 'POST', headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ model, messages, stream: true, options: { temperature: 0.6 } }),
+      body: JSON.stringify({ model, messages, stream: true, keep_alive: '30m', options: { temperature: 0.6, num_ctx: 4096 } }),
     })
     if (!upstream.ok || !upstream.body) {
       const txt = await upstream.text().catch(() => '')
@@ -218,7 +230,7 @@ Reglas:
     }
     res.end()
   } catch (e) {
-    if (!res.headersSent) return res.status(502).json({ error: `No se pudo contactar a Ollama: ${e.message}` })
+    if (!res.headersSent) return res.status(502).json({ error: `Ollama no está disponible en ${OLLAMA_URL}. Ábrelo con "ollama serve" y descarga el modelo: ollama pull ${model}. Detalle: ${e.message}` })
     res.write(JSON.stringify({ error: 'Se cortó la respuesta de la IA. Inténtalo de nuevo.' }) + '\n'); res.end()
   }
 })

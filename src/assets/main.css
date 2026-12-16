@@ -29,3 +29,104 @@ textarea {
 ::selection {
   background: #bbf7d0;
 }
+
+html[data-theme='oscuro'] body {
+  background: #0b1220;
+  color: #e5e7eb;
+}
+html[data-theme='oscuro'] ::selection {
+  background: #065f46;
+  color: #fff;
+}
+
+html[data-theme='oscuro'] .card,
+html[data-theme='oscuro'] .modal,
+html[data-theme='oscuro'] .drawer,
+html[data-theme='oscuro'] .drawer header,
+html[data-theme='oscuro'] .panel,
+html[data-theme='oscuro'] .stat,
+html[data-theme='oscuro'] .pedido,
+html[data-theme='oscuro'] .tabla-wrap,
+html[data-theme='oscuro'] .sin-resultados,
+html[data-theme='oscuro'] .vacio,
+html[data-theme='oscuro'] .contenido,
+html[data-theme='oscuro'] .checkout,
+html[data-theme='oscuro'] .mensajes,
+html[data-theme='oscuro'] .entrada,
+html[data-theme='oscuro'] .form-producto,
+html[data-theme='oscuro'] th,
+html[data-theme='oscuro'] tbody tr:hover {
+  background: #111827;
+  color: #e5e7eb;
+  border-color: #374151;
+}
+
+html[data-theme='oscuro'] .toolbar .buscador,
+html[data-theme='oscuro'] .toolbar select,
+html[data-theme='oscuro'] .checkout input,
+html[data-theme='oscuro'] .grid input:not([type='color']),
+html[data-theme='oscuro'] .grid select,
+html[data-theme='oscuro'] .grid textarea,
+html[data-theme='oscuro'] .acciones input,
+html[data-theme='oscuro'] .acciones select,
+html[data-theme='oscuro'] .controles select,
+html[data-theme='oscuro'] .entrada input,
+html[data-theme='oscuro'] .modelo-sel select,
+html[data-theme='oscuro'] .btn-limpiar,
+html[data-theme='oscuro'] .btn-sec,
+html[data-theme='oscuro'] .btn-refrescar,
+html[data-theme='oscuro'] .btn-editar,
+html[data-theme='oscuro'] .x,
+html[data-theme='oscuro'] .stepper,
+html[data-theme='oscuro'] .stepper button {
+  background: #1f2937;
+  color: #e5e7eb;
+  border-color: #374151;
+}
+
+html[data-theme='oscuro'] .btn-eliminar,
+html[data-theme='oscuro'] .quitar {
+  background: #1f2937;
+  border-color: #374151;
+  color: #f87171;
+}
+
+html[data-theme='oscuro'] .chip,
+html[data-theme='oscuro'] .chips button,
+html[data-theme='oscuro'] .stock-pill,
+html[data-theme='oscuro'] .tallas button,
+html[data-theme='oscuro'] .tallas span {
+  background: #064e3b;
+  color: #a7f3d0;
+  border-color: #065f46;
+}
+
+html[data-theme='oscuro'] .saludo p,
+html[data-theme='oscuro'] .burbuja.assistant {
+  background: #1f2937;
+  border-color: #374151;
+  color: #e5e7eb;
+}
+
+html[data-theme='oscuro'] .sub,
+html[data-theme='oscuro'] .desc,
+html[data-theme='oscuro'] .lbl,
+html[data-theme='oscuro'] .muted,
+html[data-theme='oscuro'] .precio-u,
+html[data-theme='oscuro'] .controles label,
+html[data-theme='oscuro'] .checkout label,
+html[data-theme='oscuro'] .grid label,
+html[data-theme='oscuro'] legend,
+html[data-theme='oscuro'] .detalle ul,
+html[data-theme='oscuro'] .escribiendo,
+html[data-theme='oscuro'] .conteo,
+html[data-theme='oscuro'] .modelo-sel,
+html[data-theme='oscuro'] .tallas,
+html[data-theme='oscuro'] .stat small,
+html[data-theme='oscuro'] th {
+  color: #cbd5e1;
+}
+
+html[data-theme='oscuro'] .card:hover {
+  box-shadow: 0 14px 30px rgba(0,0,0,.45);
+}

@@ -17,9 +17,9 @@ const SUGERENCIAS = [
   '¿Qué talla me recomiendas si mido 1.80?',
 ]
 
-async function cargarEstado() {
+async function cargarEstado(force = false) {
   try {
-    estado.value = await api.asistenteEstado()
+    estado.value = await api.asistenteEstado(force)
     modelo.value = estado.value.modeloDisponible || ''
   } catch {
     estado.value = { conectado: false, modelos: [] }
@@ -48,17 +48,30 @@ async function enviar(textoSugerido) {
   const idx = mensajes.value.length - 1
   cargando.value = true
   scrollAbajo()
+  let pendiente = ''
+  let frame = 0
+  const volcar = () => {
+    frame = 0
+    if (!pendiente) return
+    mensajes.value[idx].texto += pendiente
+    pendiente = ''
+    scrollAbajo()
+  }
   try {
     await chatAsistente(texto, historial, {
       modelo: modelo.value || undefined,
-      onToken: (frag) => { mensajes.value[idx].texto += frag; scrollAbajo() },
+      onToken: (frag) => {
+        pendiente += frag
+        if (!frame) frame = requestAnimationFrame(volcar)
+      },
     })
-    if (!mensajes.value[idx].texto) mensajes.value[idx].texto = '(el asistente no respondió)'
   } catch (e) {
     mensajes.value[idx].error = true
     mensajes.value[idx].texto = '⚠️ ' + e.message
-    cargarEstado()
+    cargarEstado(true)
   } finally {
+    if (frame) { cancelAnimationFrame(frame); volcar() }
+    if (!mensajes.value[idx].texto) mensajes.value[idx].texto = '(el asistente no respondió)'
     cargando.value = false
     scrollAbajo()
   }

@@ -82,7 +82,7 @@ function enviar() {
         <label>Temporada
           <input v-model="form.temporada" placeholder="2024/25" maxlength="120" />
         </label>
-        <label>Precio ($) *
+        <label>Precio (Bs) *
           <input v-model="form.precio" type="number" min="1" step="1" placeholder="89990" required />
         </label>
         <label>Precio anterior (oferta)

@@ -4,7 +4,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "vite",
+    "dev": "vite --port 5173",
     "dev:8080": "vite --port 8080 --strictPort --bypass-lock",
     "server": "node server/index.js",
     "dev:full": "concurrently \"npm run server\" \"npm run dev:8080\"",
